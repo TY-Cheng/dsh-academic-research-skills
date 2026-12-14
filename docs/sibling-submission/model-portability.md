@@ -75,12 +75,12 @@ comparison with Claude:
 
 ## What is deterministic (not model-dependent)
 
-- Vendored content: 1,018 files; per-file SHA-256 in `manifest.json`;
+- Vendored content: 1,025 files; per-file SHA-256 in `manifest.json`;
   `npm run verify`; CI `verify-vendor`.
 - Registration: 5 skills + 16 commands = 21; 23 with the native team skills.
 - Package contents: `npm pack --dry-run` includes the core, `manifest.json`,
   `SYNC_POLICY.md`, `lib/startup.js`, `cordis.patch.yml`; no `__pycache__`/`.pyc`.
-- Python syntax: 470 files parse in CI.
+- Python syntax: 488 files parse in CI.
 - Upstream pin, sync policy, license, and maintainer statement.
 - The DSH path note (`DSH_ARS_ROOT` / package root) and the generated command
   wrappers.
