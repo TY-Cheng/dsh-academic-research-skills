@@ -3,7 +3,32 @@ import { mkdtempSync, mkdirSync, realpathSync, rmSync, symlinkSync, writeFileSyn
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
-import apply from '../lib/startup.js';
+import apply, { resolvePython } from '../lib/startup.js';
+
+test('plugin declares the services needed by every mount path', () => {
+  assert.deepEqual(apply.inject, ['skills', 'tools', 'agentPresets', 'workingDirectory']);
+});
+
+test('Python resolution uses platform-specific venv paths and PATH fallbacks', () => {
+  const noVenv = () => false;
+  assert.equal(resolvePython({ platform: 'linux', env: {}, exists: noVenv }), 'python3');
+  assert.equal(resolvePython({ platform: 'win32', env: {}, exists: noVenv }), 'python');
+  const windowsVenv = resolvePython({ platform: 'win32', env: {}, exists: () => true });
+  assert.ok(windowsVenv.replaceAll('\\', '/').endsWith('.venv/Scripts/python.exe'));
+  assert.ok(
+    resolvePython({ platform: 'darwin', env: {}, exists: () => true }).endsWith(
+      '.venv/bin/python',
+    ),
+  );
+  assert.equal(
+    resolvePython({
+      platform: 'win32',
+      env: { DSH_ARS_PYTHON: 'C:/custom/python.exe' },
+      exists: () => true,
+    }),
+    'C:/custom/python.exe',
+  );
+});
 
 function fixture(t) {
   const temp = realpathSync(mkdtempSync(join(tmpdir(), 'ars-workspace-')));

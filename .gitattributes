@@ -1,0 +1,8 @@
+# Keep text files in the working tree as LF on every platform. Vendored files
+# are checked byte-for-byte against SHA-256 hashes in manifest.json, so a
+# Windows CRLF checkout would otherwise report clean files as drifted.
+* text=auto eol=lf
+
+# Preserve test fixtures and example documents exactly as committed.
+*.pdf binary
+*.docx binary
